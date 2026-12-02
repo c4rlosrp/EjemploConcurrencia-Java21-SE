@@ -5,21 +5,21 @@ import java.util.concurrent.ExecutorService;
 public class ExecutorManager {
 
     public static void executor(ExecutorService orchestrator, Meta meta){
-        orchestrator.execute(new CamellosRunnable("Luna", meta));
-        orchestrator.execute(new CamellosRunnable("Sol", meta));
-        orchestrator.execute(new CamellosRunnable("Atreyu", meta));
-        orchestrator.execute(new CamellosRunnable("FollowMe", meta));
-        orchestrator.execute(new CamellosRunnable("Turbo", meta));
-        orchestrator.execute(new CamellosRunnable("TDI", meta));
-        orchestrator.execute(new CamellosRunnable("aGases", meta));
-        orchestrator.execute(new CamellosRunnable("Estirao", meta));
-        orchestrator.execute(new CamellosRunnable("Potentis", meta));
-        orchestrator.execute(new CamellosRunnable("Artax", meta));
-        orchestrator.execute(new CamellosRunnable("Furia", meta));
-        orchestrator.execute(new CamellosRunnable("Jarrines", meta));
-        orchestrator.execute(new CamellosRunnable("teLLevo", meta));
-        orchestrator.execute(new CamellosRunnable("deFogueo", meta));
-        orchestrator.execute(new CamellosRunnable("Fusilen", meta));
+        orchestrator.execute(new CamelloRunnable("Luna", meta));
+        orchestrator.execute(new CamelloRunnable("Sol", meta));
+        orchestrator.execute(new CamelloRunnable("Atreyu", meta));
+        orchestrator.execute(new CamelloRunnable("FollowMe", meta));
+        orchestrator.execute(new CamelloRunnable("Turbo", meta));
+        orchestrator.execute(new CamelloRunnable("TDI", meta));
+        orchestrator.execute(new CamelloRunnable("aGases", meta));
+        orchestrator.execute(new CamelloRunnable("Estirao", meta));
+        orchestrator.execute(new CamelloRunnable("Potentis", meta));
+        orchestrator.execute(new CamelloRunnable("Artax", meta));
+        orchestrator.execute(new CamelloRunnable("Furia", meta));
+        orchestrator.execute(new CamelloRunnable("Jarrines", meta));
+        orchestrator.execute(new CamelloRunnable("teLLevo", meta));
+        orchestrator.execute(new CamelloRunnable("deFogueo", meta));
+        orchestrator.execute(new CamelloRunnable("Fusilen", meta));
     }
 
 }

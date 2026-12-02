@@ -8,7 +8,8 @@ public class Main {
         try {
 //            TorneosSync.comenzarTorneo();
            // TorneoCached.comenzarTorneo();
-            TorneoSingle.comenzarTorneo();
+            //TorneoSingle.comenzarTorneo();
+            TorneoSchedule.comenzarCarrera();
         } catch (InterruptedException e) {
             System.err.println("Error de sincronizacion " + e.getMessage() );
 

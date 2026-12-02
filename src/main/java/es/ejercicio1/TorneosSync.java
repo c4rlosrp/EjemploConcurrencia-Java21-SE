@@ -6,8 +6,8 @@ public class TorneosSync {
         Meta meta = new Meta();
         CamellosThread c1 = new CamellosThread("Trueno", meta);
         CamellosThread c2 = new CamellosThread("Rayo", meta);
-        Thread c3 = new Thread(new CamellosRunnable("Violeta", meta));
-        Thread c4 = new Thread(new CamellosRunnable("Viento", meta));
+        Thread c3 = new Thread(new CamelloRunnable("Violeta", meta));
+        Thread c4 = new Thread(new CamelloRunnable("Viento", meta));
 
         String bold = "\u001B[1m";
         String reset = "\u001B[0m";
