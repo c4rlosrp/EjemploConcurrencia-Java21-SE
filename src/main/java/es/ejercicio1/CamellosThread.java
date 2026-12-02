@@ -15,8 +15,7 @@ public class CamellosThread extends Thread {
     @Override
     public void run() {
         Carrera.correr(getName(), meta);
+
     }
-
-
 
 }
