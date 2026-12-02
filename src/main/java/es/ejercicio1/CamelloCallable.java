@@ -40,7 +40,7 @@ public class CamelloCallable implements Callable<String> {
 
         Instant end = Instant.now();
         Duration duration = Duration.between(begin, end);
-        return nombre + " ha tardado " + ((double) duration.toMillis())/100 + " segundos.";
+        return nombre + " ha tardado " + ((double) duration.toMillis())/1000 + " segundos.";
     }
 
 }

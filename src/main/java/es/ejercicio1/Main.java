@@ -12,7 +12,7 @@ public class Main {
            // TorneoCached.comenzarTorneo();
             //TorneoSingle.comenzarTorneo();
 //            TorneoSchedule.comenzarCarrera(0,1000, 5);
-            TorneoWorkStealing.comenzarTorneo();
+            TorneoWorkStealing.comenzarTorneo(4);
         } catch (InterruptedException | ExecutionException e) {
             System.err.println("Error de sincronizacion " + e.getMessage() );
 
