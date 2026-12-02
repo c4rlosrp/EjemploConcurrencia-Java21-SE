@@ -14,6 +14,11 @@ public class TorneoWorkStealing {
          *  Esta variante hace que los workers (trabajadores) redistribuyan las tareas pendientes
          *  en hilos disponibles para reducir los tiempos de inactividad.
          *  ForkJoinPool
+         *
+         *  Consideraciones importantes:
+         *  Es especialmente interesante para tareas intensivas en CPU y algoritmos que subdividen el trabajo.
+         *  El paralelismo indicado no equivale necesariamente a un límite estricto de hilos.
+         *  No garantiza el orden de ejecución de las tareas.
          */
 
         Meta meta = new Meta();
@@ -36,12 +41,49 @@ public class TorneoWorkStealing {
         orquestador.awaitTermination(7, TimeUnit.SECONDS);
     }
 
+    public static void comenzarTorneo(int n, String txt) throws InterruptedException, ExecutionException {
+
+        /*
+         *  Esta variante hace que los workers (trabajadores) redistribuyan las tareas pendientes
+         *  en hilos disponibles para reducir los tiempos de inactividad.
+         *  ForkJoinPool
+         *
+         *  Consideraciones importantes:
+         *  Es especialmente interesante para tareas intensivas en CPU y algoritmos que subdividen el trabajo.
+         *  El paralelismo indicado no equivale necesariamente a un límite estricto de hilos.
+         *  No garantiza el orden de ejecución de las tareas.
+         */
+
+        Meta meta = new Meta();
+        ExecutorService orquestador = Executors.newWorkStealingPool(n);
+        CompletionService<String> fotoFinish = new ExecutorCompletionService<String>(orquestador);
+        List<Callable<String>> caravana = List.of(
+                new CamelloCallable("Chincheta", meta),
+                new CamelloCallable("Panceta", meta),
+                new CamelloCallable("Michi", meta),
+                new CamelloCallable("Mew", meta)
+        );
+
+        caravana.forEach(fotoFinish::submit);
+        for (int i = 1; i <= caravana.size(); i++) {
+            Future<String> siguienteLlegada = fotoFinish.take();
+            System.out.println(txt + i + " " + siguienteLlegada.get());
+        }
+
+        orquestador.awaitTermination(7, TimeUnit.SECONDS);
+    }
+
     public static void comenzarTorneo(int n) throws InterruptedException, ExecutionException {
 
         /*
          *  Esta variante hace que los workers (trabajadores) redistribuyan las tareas pendientes
          *  en hilos disponibles para reducir los tiempos de inactividad.
          *  ForkJoinPool
+         *
+         *  Consideraciones importantes:
+         *  Es especialmente interesante para tareas intensivas en CPU y algoritmos que subdividen el trabajo.
+         *  El paralelismo indicado no equivale necesariamente a un límite estricto de hilos.
+         *  No garantiza el orden de ejecución de las tareas.
          */
 
         Meta meta = new Meta();
