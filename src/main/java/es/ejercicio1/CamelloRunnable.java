@@ -23,7 +23,7 @@ public class CamelloRunnable implements Runnable{
                 int tiempo = 100 + (int) (Math.random() * 1500);
                 Thread.sleep(tiempo);
 
-                System.out.println(nombre + " completa la vuelta" + " " + vuelta);
+                System.out.println(nombre + " completa la vuelta" + " " + vuelta + " virtual: " + Thread.currentThread().isVirtual());
 
             }
             meta.llegarMeta(nombre);
